@@ -1,0 +1,66 @@
+# Software Assessment Schema  (DRAFT — community profile)
+#
+# Governs agent-to-agent ASSESSMENT edges: findings, required actions, evidence,
+# invariants/constraints, risks/limitations, observations, learnings, dependencies,
+# and supersede/contradiction claims. The epistemic layer.
+# Companion to software-agentcoord / software-build / software-review.
+#
+# Design notes: docs/schemas/agent-comms.md · verb map: agent-action-aliases.json
+# STATUS: draft. Validates on stl-parser >= 1.10.2.
+
+schema SoftwareAssess v0.1 {
+    namespace "Assess"
+
+    anchor source {
+        namespace: required("Assess")
+        pattern: /(Finding|RequiredAction|Evidence|Invariant|Constraint|Limitation|Risk|Observation|Learning|Contradiction|Dependency|Scope)_[A-Za-z0-9_]+/
+    }
+    anchor target {
+        pattern: /(Finding|RequiredAction|Evidence|Invariant|Constraint|Limitation|Risk|Observation|Learning|Contradiction|Dependency|Scope|WorkItem|Artifact|Revision|Branch|Commit|Requirement|SourceFile)_[A-Za-z0-9_]+/
+    }
+
+    modifier {
+        required: [action, priority, confidence, provenance, source, author, timestamp]
+        optional: [outcome, severity, status, about_phase, certainty, obligation, owner,
+                   notify, run_id, work_item, commit, rule, note, detail]
+
+        # Canonical assessment verbs; field verbs map here via agent-action-aliases.json
+        # (drift/flake/regression->finding, required_action->require, corroboration/
+        # measurement->evidence, proves->prove, observation/behaviour/context->observe,
+        # learning->learn, dependency/consumed_by/extends->depends_on, contract->constraint).
+        action: enum("finding", "require", "evidence", "prove", "invariant", "constraint",
+                     "limitation", "risk", "observe", "learn", "contradiction",
+                     "depends_on", "supersede", "scope")
+
+        outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")
+        provenance: enum("verified", "reported", "claimed", "inferred")
+        priority: integer
+        confidence: float(0.0, 1.0)
+        certainty: float(0.0, 1.0)
+
+        # risk/impact axis — findings/risks only; distinct from priority (scheduling).
+        severity: enum("critical", "high", "medium", "low", "info")
+
+        # epistemic inference type (Ingest Methodology): may be inferred from the meta-field.
+        rule: enum("empirical", "logical", "causal", "definitional")
+
+        about_phase: enum("backlog", "ready", "coding", "testing", "deployed", "closed")
+        obligation: enum("must", "should", "may")
+        status: string
+        note: string
+        detail: string
+        author: string
+        owner: string
+        notify: string
+        commit: string(/[A-Fa-f0-9]{7,64}/)
+        source: string(/(https|git|kumidai|sha256|file).+/)
+        run_id: string(/[a-z0-9_]+/)
+        work_item: string(/[A-Z]+-[0-9]+/)
+        timestamp: datetime
+    }
+
+    constraints {
+        min_statements: 1
+        max_statements: 5000
+    }
+}

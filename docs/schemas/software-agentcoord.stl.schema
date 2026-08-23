@@ -12,7 +12,7 @@
 # edge typing, (b) role-binding / unsatisfiable-gate detection. Until they land,
 # those are documented here and in agent-comms.md, not machine-enforced.
 
-schema SoftwareAgentCoord v0.1 {
+schema SoftwareAgentCoord v0.3 {
     namespace "Coord"
 
     # Node types carry a name-prefix (before `_`); the `Coord` namespace keeps
@@ -30,10 +30,13 @@ schema SoftwareAgentCoord v0.1 {
         optional: [outcome, status, about_phase, certainty, obligation, owner, notify,
                    run_id, work_item, verifier, claimant, note, detail]
 
-        # --- the speech-act (de-fused from outcome; node/prefix + action, never a fused verb) ---
-        action: enum("claim", "release", "reclaim", "handoff", "question", "blocks",
-                     "acknowledge", "promote", "epic_sequence", "route", "decision",
-                     "request", "run_summary", "lane_report", "no_change")
+        # --- the speech-act (de-fused from outcome; node/prefix + action, never a fused verb).
+        #     Canonical coordination set; every field-observed coord verb maps here via
+        #     agent-action-aliases.json (e.g. blocks->block, epic_sequence->sequence,
+        #     decision->decide, run_summary/lane_report->report, self_merge_authorization->authorize). ---
+        action: enum("claim", "release", "reclaim", "acknowledge", "handoff", "question",
+                     "block", "unblock", "promote", "sequence", "route", "select", "decide",
+                     "defer", "request", "authorize", "report", "cleanup", "no_change")
 
         # --- the one machine-decision axis ---
         outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")

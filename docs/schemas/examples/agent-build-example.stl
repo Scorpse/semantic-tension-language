@@ -1,0 +1,4 @@
+# Build/coding-lane edges: implement -> test(pass) -> deploy (deploy requires a test pass).
+[Build:Change_AuthEndpoint] -> [Build:Module_Auth] ::mod(action="implement", outcome="pass", priority=1, confidence=0.9, provenance="reported", source="git://task-100@abc1234/src/auth.ts", author="codex", commit="abc1234", timestamp="2026-08-24T08:30:00Z")
+[Build:Test_AuthSuite] -> [Build:Module_Auth] ::mod(action="test", outcome="pass", priority=1, confidence=0.95, provenance="verified", source="git://task-100@abc1234", author="codex", command="pnpm test auth", result="17 passed", timestamp="2026-08-24T08:40:00Z")
+[Build:Deployment_Prod] -> [Build:Environment_Production] ::mod(action="deploy", outcome="pass", priority=1, confidence=0.95, provenance="reported", source="git://task-100@abc1234", author="claude-code", timestamp="2026-08-24T08:50:00Z")

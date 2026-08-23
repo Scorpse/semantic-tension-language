@@ -1,0 +1,67 @@
+# Software Build Schema  (DRAFT — community profile)
+#
+# Governs agent-to-agent CODING/BUILD edges: implementation, changes, tests,
+# builds, deployments, migrations. The "what the coding agent did" lane.
+# Companion to software-agentcoord / software-review / software-assess.
+#
+# Design notes: docs/schemas/agent-comms.md · verb map: agent-action-aliases.json
+# STATUS: draft. Requires stl-parser >= 1.11.0 (require{} + resolvers=).
+
+schema SoftwareBuild v0.1 {
+    namespace "Build"
+
+    anchor source {
+        namespace: required("Build")
+        pattern: /(Change|Commit|Revision|Branch|Build|Artifact|Deployment|Environment|Migration|Test|SourceFile|Module)_[A-Za-z0-9_]+/
+    }
+    anchor target {
+        pattern: /(Change|Commit|Revision|Branch|Build|Artifact|Deployment|Environment|Migration|Test|SourceFile|Module|WorkItem|Requirement|Finding)_[A-Za-z0-9_]+/
+    }
+
+    modifier {
+        required: [action, priority, confidence, provenance, source, author, timestamp]
+        optional: [outcome, status, about_phase, certainty, obligation, owner, notify,
+                   run_id, work_item, commit, command, result, files, note, detail]
+
+        # Canonical coding verbs; field verbs map here via agent-action-aliases.json
+        # (edit/update/wired->change, fixed->fix, resolves->resolve, rebuilt->build,
+        # migration->migrate, deploy_blocked->deploy+outcome=blocked).
+        action: enum("implement", "change", "refactor", "fix", "resolve", "test",
+                     "build", "deploy", "migrate", "revert", "document", "commit")
+
+        outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")
+        provenance: enum("verified", "reported", "claimed", "inferred")
+        priority: integer
+        confidence: float(0.0, 1.0)
+        certainty: float(0.0, 1.0)
+        about_phase: enum("backlog", "ready", "coding", "testing", "deployed", "closed")
+        obligation: enum("must", "should", "may")
+        status: string
+        command: string
+        result: string
+        files: string
+        note: string
+        detail: string
+        author: string
+        owner: string
+        notify: string
+        commit: string(/[A-Fa-f0-9]{7,64}/)
+        source: string(/(https|git|kumidai|sha256|file).+/)
+        run_id: string(/[a-z0-9_]+/)
+        work_item: string(/[A-Z]+-[0-9]+/)
+        timestamp: datetime
+    }
+
+    # A deploy is valid only if the document carries a test that passed. Mechanical
+    # gate (no independence/resolver needed) — you don't deploy untested code.
+    require {
+        action: "deploy"
+        binding: "test"
+        outcome: "pass"
+    }
+
+    constraints {
+        min_statements: 1
+        max_statements: 2000
+    }
+}

@@ -1,12 +1,20 @@
 # Agent-to-Agent Communication Profiles (DRAFT)
 
-Two community profiles that govern the STL autonomous agents write to each other, so
-the vocabulary stays bounded and consumers route by field rather than by substring.
+Four community profiles over one governed envelope, so the STL agents write to each other
+stays bounded — plain, concise, exact — and consumers route by field, never by substring.
+Every verb agents emitted in the field maps to one closed canonical `action` in one lane
+(`agent-action-aliases.json`); pass/fail lives on `outcome`, never fused into the verb.
 
-| Profile | Namespace | Covers |
-|---|---|---|
-| `software-agentcoord` | `Coord` | work ownership, the human loop, sequencing, lane run-reports |
-| `software-review` | `Review` | gates, QA, independence, merges, patches, findings/evidence |
+| Profile | Namespace | Covers | Canonical verbs |
+|---|---|---|---|
+| `software-agentcoord` | `Coord` | ownership, human loop, sequencing, routing, lane reports | claim, release, reclaim, acknowledge, handoff, question, block, unblock, promote, sequence, route, select, decide, defer, request, authorize, report, cleanup, no_change |
+| `software-build` | `Build` | coding: implement/change/test/build/deploy/migrate | implement, change, refactor, fix, resolve, test, build, deploy, migrate, revert, document, commit |
+| `software-review` | `Review` | gates, QA, independence, merges, patches | gate, check, validate, verify, merge, independence, patch, bounce, correct, accept, review_pending |
+| `software-assess` | `Assess` | findings, evidence, invariants, risks, deps (epistemic) | finding, require, evidence, prove, invariant, constraint, limitation, risk, observe, learn, contradiction, depends_on, supersede, scope |
+
+The full observed-verb → canonical map (all 108 field verbs, junk deleted) is
+[`agent-action-aliases.json`](agent-action-aliases.json), consumed by `stl migrate` to rewrite
+legacy traffic and as the source of truth for the four action enums above.
 
 Grounded in a field report of live multi-agent STL traffic (scos-lab
 [discussion #8](https://github.com/scos-lab/semantic-tension-language/discussions/8)):
