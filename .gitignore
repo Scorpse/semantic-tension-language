@@ -29,3 +29,6 @@ coverage.xml
 
 # Local feature worktrees
 .worktrees/
+
+# GSD working artifacts (not part of the project layout)
+docs/superpowers/
