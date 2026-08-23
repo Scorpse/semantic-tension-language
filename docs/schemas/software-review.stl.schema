@@ -13,15 +13,15 @@
 # resolver the gate fails closed (unresolvable gate). Action-keyed edge typing
 # remains deferred until the engine keys edge rules on action.
 
-schema SoftwareReview v0.2 {
+schema SoftwareReview v0.3 {
     namespace "Review"
 
     anchor source {
         namespace: required("Review")
-        pattern: /(Gate|Check|Verifier|Guard|Finding|RequiredAction|Patch|Acceptance|Evidence|Defect|Run|Lane|Revision)_[A-Za-z0-9_]+/
+        pattern: /(Gate|Check|Verifier|Guard|Patch|Acceptance|Run|Lane|Revision)_[A-Za-z0-9_]+/
     }
     anchor target {
-        pattern: /(Gate|Check|Verifier|Guard|Finding|RequiredAction|Patch|Acceptance|Evidence|Defect|Run|Lane|Revision|WorkItem|Branch|Artifact|Commit)_[A-Za-z0-9_]+/
+        pattern: /(Gate|Check|Verifier|Guard|Patch|Acceptance|Run|Lane|Revision|WorkItem|Branch|Artifact|Commit|Finding|RequiredAction|Evidence)_[A-Za-z0-9_]+/
     }
 
     modifier {
@@ -33,8 +33,8 @@ schema SoftwareReview v0.2 {
         # verbs are speech-acts; pass/fail lives on `outcome`, never fused into the verb.
         # validate = self-check, verify = independent (owner Q2). Independence is made
         # checkable by recording `verifier` and `claimant`; a validator can test verifier != claimant.
-        action: enum("gate", "check", "validate", "verify", "merge", "patch", "bounce",
-                     "accept", "require", "finding", "evidence", "independence", "correction")
+        action: enum("gate", "check", "validate", "verify", "merge", "independence",
+                     "patch", "bounce", "correct", "accept", "review_pending")
 
         outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")
         provenance: enum("verified", "reported", "claimed", "inferred")
