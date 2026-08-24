@@ -5,15 +5,18 @@
 #
 # Design notes: docs/schemas/agent-comms.md
 #
-# STATUS: draft. Requires stl-parser >= 1.11.0 (the require{} cross-statement rule
-# + resolvers= hook). The merge-gate requirement below is now ENFORCED: a merge
-# with no independent, registry-resolved verify=pass fails validation (E612) —
-# the SPECIALIST_QA deadlock becomes a validation error. The host supplies the
-# identity registry at validation time via resolvers={"identity": fn}; without a
-# resolver the gate fails closed (unresolvable gate). Action-keyed edge typing
-# remains deferred until the engine keys edge rules on action.
+# STATUS: draft. Validates on stl-parser >= 1.10.2.
+#
+# Merge model note (v0.4): this profile does NOT gate merge on a separate verify.
+# It tracks the one-pass reviewer-merges model where independence is by AUTHORSHIP
+# (the merge author must differ from the work author) — enforced by the host's §4d
+# rule, not a schema require{}. `verify`/`validate` remain available verbs for when
+# an independent check IS recorded, but they are not a merge prerequisite. (Earlier
+# v0.2/v0.3 carried a merge->verify require rule; it was removed because Campanix
+# retired the separate SPECIALIST-QA gate — the require primitive stays available in
+# the engine for deployments that DO run a pre-merge gate.)
 
-schema SoftwareReview v0.3 {
+schema SoftwareReview v0.4 {
     namespace "Review"
 
     anchor source {
@@ -65,27 +68,16 @@ schema SoftwareReview v0.3 {
         timestamp: datetime
     }
 
-    # ENFORCED (stl-parser >= 1.11.0): a merge is valid only if the document also
-    # carries an independent, registry-resolved verify with outcome=pass. Independence
-    # = verifier != claimant on the verify edge; the "identity" resolver (host-supplied)
-    # confirms the verifier is a real, eligible member. Unsatisfiable -> E612, naming the
-    # missing binding. This is the structural fix for the SPECIALIST_QA deadlock: a merge
-    # gate required from a role bound to nobody can no longer sit silently — it fails.
-    require {
-        action: "merge"
-        binding: "verify"
-        outcome: "pass"
-        independent: true
-        resolver: "identity"
-    }
-
+    # No merge-gate require{} here (see the merge-model note in the header). Independence
+    # on a merge is by authorship and lives in the host's §4d rule.
+    #
     # STILL DEFERRED (needs action-keyed edge rules in the engine): typing which action
     # is legal between which node types, e.g. Gate -gate-> Branch, Verifier -verify->
     # Revision, Finding -finding-> WorkItem. The require rule above governs cross-statement
     # obligations; per-edge node-typing waits on edge{} keying on action rather than relation.
 
     constraints {
-        min_statements: 1
+        min_statements: 0
         max_statements: 2000
     }
 }
