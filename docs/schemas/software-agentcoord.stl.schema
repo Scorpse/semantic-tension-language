@@ -81,7 +81,7 @@ schema SoftwareAgentCoord v0.3 {
     # (a relation-keyed block would mis-model this).
 
     constraints {
-        min_statements: 1
+        min_statements: 0
         max_statements: 2000
     }
 }

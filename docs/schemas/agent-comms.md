@@ -80,16 +80,21 @@ Enforced (stl-parser >= 1.10.2): closed `action`/`outcome`/`provenance`/`severit
 `obligation`/`about_phase` enums, anchor namespace + name-prefix patterns, `source` shape,
 statement counts.
 
-Enforced (stl-parser >= 1.11.0, `software-review` v0.2): **role binding / gate satisfiability**
-— via the `require {}` cross-statement rule + `resolvers=` hook. A `merge` with no independent,
-registry-resolved `verify` (`outcome="pass"`) fails validation (**E612**), naming the missing
-binding; without a resolver the gate fails closed. This is the structural fix for the
-SPECIALIST_QA deadlock — a gate required from a role bound to nobody can no longer stall silently.
-The host supplies the registry: `validate_against_profiles(doc, profiles, resolvers={"identity": fn})`.
+Enforced (stl-parser >= 1.11.0): **cross-statement `require {}` gates** + `resolvers=` hook.
+`software-build` gates a `deploy` on a `test` with `outcome="pass"` (mechanical — you don't
+deploy untested code); unsatisfiable ⇒ **E612**. The `require` primitive also supports
+independence (`verifier != claimant`) and identity resolution via a host-supplied registry
+(`validate_against_profiles(doc, profiles, resolvers={"identity": fn})`), for deployments that run
+a pre-merge gate. **`software-review` (v0.4) does NOT gate merge on a separate `verify`** — it tracks
+the one-pass reviewer-merges model where independence is by *authorship* (merge author ≠ work
+author), enforced by the host rule, not the schema. (An earlier v0.2/v0.3 carried a merge→verify
+gate; it was removed when the deployment retired its separate SPECIALIST-QA step.)
 
-Still deferred (needs the engine to key edge rules on `action`, not `relation`):
-1. **action-keyed edge rules** (which `action` is legal between which node types);
-2. **confidence cap** (`1.0` analytic-only / empirical ≤ `0.95`);
-3. closed modifier sets (reject unknown keys) with a warn-then-enforce sunset.
+Also available (stl-parser >= 1.11.0-fork): **action-keyed edge rules** (`edge{ source/action/target }`)
+for per-edge node-typing — not yet wired into these draft profiles (they'd pin the fork engine).
+
+Still deferred:
+1. **confidence cap** (`1.0` analytic-only / empirical ≤ `0.95`);
+2. closed modifier sets (reject unknown keys) with a warn-then-enforce sunset.
 
 **These profiles are drafts** for review on discussion #8 — not yet a released standard.

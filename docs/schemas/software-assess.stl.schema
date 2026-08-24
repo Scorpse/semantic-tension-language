@@ -60,7 +60,7 @@ schema SoftwareAssess v0.1 {
     }
 
     constraints {
-        min_statements: 1
+        min_statements: 0
         max_statements: 5000
     }
 }
