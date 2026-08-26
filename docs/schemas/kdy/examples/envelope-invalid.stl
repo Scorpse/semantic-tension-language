@@ -1,0 +1,1 @@
+[Coord:Agent_planner] -> [Coord:Claim_req_001] ::mod(action="claim", outcome="pending", priority=1, confidence=0.95, provenance="reported", source="kumidai://KDY-1", author="planner", timestamp="2026-08-27T12:00:00Z", correlation_id="req_001", visibility="procedural", sensitivity="internal", profile_version="kdy-0.1")

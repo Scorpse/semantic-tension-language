@@ -1,0 +1,25 @@
+# KDY operational-event envelope.
+# Application profile only: STL Core grammar and semantics are unchanged.
+schema KDYEnvelope v0.1 {
+    modifier {
+        required: [event_id, correlation_id, action, outcome, author, timestamp,
+                   provenance, confidence, visibility, sensitivity, profile_version]
+
+        event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        correlation_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        action: string(/[a-z][a-z0-9_]*/)
+        outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")
+        author: string
+        timestamp: datetime
+        provenance: enum("verified", "reported", "claimed", "inferred")
+        confidence: enum(1.0, 0.95, 0.8, 0.5, 0.2, 0.01)
+        visibility: enum("procedural", "human_summary", "public")
+        sensitivity: enum("public", "internal", "confidential", "secret")
+        profile_version: enum("kdy-0.1")
+    }
+
+    constraints {
+        min_statements: 1
+        max_statements: 10000
+    }
+}
