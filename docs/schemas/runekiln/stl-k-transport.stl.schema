@@ -1,0 +1,42 @@
+# Transport and conversation rules for STL-K. No Runekiln vocabulary is built into STL-TOOLS.
+schema STLKTransport v0.1 {
+    modifier {
+        optional: [delivery_id, causation_id, transport, delivered_at, history]
+        delivery_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        causation_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        transport: enum("kumidai", "runner", "vcs", "webhook", "stream", "internal")
+        delivered_at: datetime
+        history: enum("preserve")
+    }
+
+    conditional {
+        when: action
+        values: [send, acknowledge, reject, retry, supersede, retract]
+        required: [delivery_id, transport]
+    }
+    conditional {
+        when: action
+        values: [acknowledge]
+        required: [delivered_at]
+    }
+    conditional {
+        when: action
+        values: [supersede, retract]
+        required: [history]
+    }
+
+    reference {
+        field: causation_id
+        target: event_id
+        required_for: [acknowledge, reject, retry, supersede, retract]
+        prior: true
+    }
+    unique { field: delivery_id }
+    unique { field: event_id except_actions: [acknowledge, retry] }
+    same {
+        field: event_id
+        reference: causation_id
+        target: event_id
+        actions: [acknowledge, retry]
+    }
+}

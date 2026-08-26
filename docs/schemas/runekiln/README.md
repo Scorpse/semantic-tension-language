@@ -13,3 +13,7 @@ STL-K is Runekiln's versioned application profile for STL. It does not rename or
 ## KDY compatibility
 
 `kdy-0.1` was the internal predecessor identifier. The legacy `docs/schemas/kdy/kdy.stl.profile` is an explicit alias to STL-K. Its fixtures remain valid because STL-K 0.1 accepts `profile_version="kdy-0.1"` as a migration value. New documents must emit `profile_version="stl-k/0.1"`; `kdy-0.1` is not a second canonical profile.
+
+## Transport identity
+
+`event_id` identifies the logical event and remains stable across delivery attempts. `delivery_id` identifies one transport attempt and is globally unique within the validated conversation. A duplicate event creation is rejected independently from a duplicate delivery. Replies and lifecycle corrections reference a prior event through `causation_id`; supersession and retraction retain the earlier statement and explicitly declare `history="preserve"`.
