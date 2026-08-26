@@ -1,20 +1,9 @@
-# KDY STL Profile
+# KDY compatibility alias
 
-`kdy.stl.profile` is the versioned application profile for KDY procedural events. It does not alter STL Core.
+KDY was Runekiln's internal codename. The canonical application profile is now [STL-K](../runekiln/README.md).
 
-## Version 0.1
+## Migration
 
-The profile includes `agent.stl.profile`, preserving its `Coord`, `Build`, `Review`, and `Assess` rules, then applies `kdy-envelope.stl.schema` to every routed statement. Lane rules therefore remain owned by agent-comms and are not copied into KDY.
+`kdy.stl.profile` is an explicit compatibility alias. Existing `profile_version="kdy-0.1"` documents validate during migration; all newly emitted documents use `profile_version="stl-k/0.1"`.
 
-Every event requires stable event and correlation identifiers, an action and outcome, authorship and time, provenance and calibrated confidence, visibility and sensitivity classifications, and `profile_version="kdy-0.1"`.
-
-Canonical confidence values are `1.0`, `0.95`, `0.8`, `0.5`, `0.2`, and `0.01`. `1.0` remains reserved for analytic certainty under the agent-comms policy.
-
-Visibility values are `procedural`, `human_summary`, and `public`. Sensitivity values are `public`, `internal`, `confidential`, and `secret`.
-
-## Compatibility
-
-- Requires STL-TOOLS with nested profile includes and globally applied schemas.
-- Existing agent-comms profiles and fixtures remain valid independently.
-- KDY consumers must pin the profile version and reject unsupported values.
-- Later additive KDY schemas compose with this profile; incompatible envelope changes require a new KDY profile version.
+`kdy-envelope.stl.schema` is retained only as the historical Task 1 artifact. Canonical validation is defined under `docs/schemas/runekiln/`; there are not two canonical profiles.

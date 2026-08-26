@@ -1,0 +1,1 @@
+[runekiln:Event_protocol] -> [runekiln:History_protocol] ::mod(action="capture", outcome="pending", confidence=0.95, provenance="reported", author="runekiln", timestamp="2026-08-27T12:00:00Z", correlation_id="req_001", visibility="procedural", sensitivity="internal", profile_version="stl-k/0.1")
