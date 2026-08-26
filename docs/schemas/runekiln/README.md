@@ -17,3 +17,9 @@ STL-K is Runekiln's versioned application profile for STL. It does not rename or
 ## Transport identity
 
 `event_id` identifies the logical event and remains stable across delivery attempts. `delivery_id` identifies one transport attempt and is globally unique within the validated conversation. A duplicate event creation is rejected independently from a duplicate delivery. Replies and lifecycle corrections reference a prior event through `causation_id`; supersession and retraction retain the earlier statement and explicitly declare `history="preserve"`.
+
+## Requirement specifications
+
+Human intent is captured once with an immutable content hash and source reference. Derived requirements cite that capture or a later clarification event. Scope, exclusions, assumptions, constraints, deliverables, acceptance criteria, risks, capabilities, budgets, gates, and unresolved questions remain separate structural statements.
+
+An authorization with `outcome="pass"` is invalid while a priority-zero question is unresolved. Deliverables require matched acceptance criteria, and external, financial, destructive, or privileged capabilities require a matched grant or human gate. Mutation of the captured original intent is forbidden.

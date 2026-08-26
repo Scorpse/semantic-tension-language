@@ -15,7 +15,7 @@ schema Runekiln v0.1 {
         optional: [outcome, priority, delivery_id, causation_id, transport, delivered_at,
                    history, evidence_ref, deliverable_id, capability_id,
                    capability_class, immutable, content_hash, grant_id, gate_id,
-                   question_id, note, detail]
+                   question_id, immutability, source, note, detail]
 
         action: enum("send", "acknowledge", "reject", "retry", "supersede", "retract",
                      "capture", "scope", "exclude", "assume", "constrain", "deliver",
@@ -38,6 +38,8 @@ schema Runekiln v0.1 {
         grant_id: string
         gate_id: string
         question_id: string
+        immutability: string
+        source: string
         note: string
         detail: string
     }
