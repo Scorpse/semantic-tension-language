@@ -23,3 +23,9 @@ STL-K is Runekiln's versioned application profile for STL. It does not rename or
 Human intent is captured once with an immutable content hash and source reference. Derived requirements cite that capture or a later clarification event. Scope, exclusions, assumptions, constraints, deliverables, acceptance criteria, risks, capabilities, budgets, gates, and unresolved questions remain separate structural statements.
 
 An authorization with `outcome="pass"` is invalid while a priority-zero question is unresolved. Deliverables require matched acceptance criteria, and external, financial, destructive, or privileged capabilities require a matched grant or human gate. Mutation of the captured original intent is forbidden.
+
+## Runner profiles
+
+The shared `stl-k-runner` contract represents runner registration, capability and control advertisements, capacity and authentication-health reports, and run grants. A grant must match both a registered runner and an advertised capability. Connections are opaque `ref:` identifiers; credential-bearing modifiers are prohibited.
+
+The `runners/` directory publishes composed profiles for CLI runners, API agents, hosted agents, and cloud environments. Each profile includes STL-K and applies only the shared runner contract plus its variant-specific fields.

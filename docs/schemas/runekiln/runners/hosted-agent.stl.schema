@@ -1,0 +1,10 @@
+schema STLKHostedAgent v0.1 {
+    modifier {
+        optional: [runner_kind, webhook_support, poll_support, follow_up_support]
+        runner_kind: enum("hosted")
+        webhook_support: boolean
+        poll_support: boolean
+        follow_up_support: boolean
+    }
+    conditional { when: action values: [register_runner] required: [webhook_support, poll_support, follow_up_support] }
+}

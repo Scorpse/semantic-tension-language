@@ -1,5 +1,11 @@
 # STL-K changelog
 
+## 0.1 — runner composition
+
+- Added a shared runner identity, capability, capacity, health, control, and grant contract.
+- Added composed CLI, API, hosted-agent, and cloud-environment profiles.
+- Prohibited credential-bearing modifiers; runtime connections use opaque references.
+
 ## stl-k/0.1 — 2026-08-27
 
 - Established Runekiln/STL-K naming, namespace, media type, and KDY migration alias.
