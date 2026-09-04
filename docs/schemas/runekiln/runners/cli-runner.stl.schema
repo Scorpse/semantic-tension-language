@@ -1,0 +1,11 @@
+schema STLKCLIRunner v0.1 {
+    modifier {
+        optional: [runner_kind, executable, structured_output, resumable, signed_in_health]
+        runner_kind: enum("cli")
+        executable: string(/[A-Za-z0-9][A-Za-z0-9._+-]{0,127}/)
+        structured_output: boolean
+        resumable: boolean
+        signed_in_health: enum("healthy", "degraded", "expired", "unavailable")
+    }
+    conditional { when: action values: [register_runner] required: [executable, structured_output, resumable, signed_in_health] }
+}

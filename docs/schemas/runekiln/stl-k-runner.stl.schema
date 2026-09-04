@@ -1,0 +1,38 @@
+# Shared runner identity, capability, health, capacity, and control contract.
+schema STLKRunner v0.1 {
+    modifier {
+        optional: [runner_id, runner_kind, runner_version, operating_system, region,
+                   capability_id, capacity_units, health, auth_health, isolation_class,
+                   control_operation, connection_ref, run_id, grant_id]
+        runner_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        runner_kind: enum("cli", "api", "hosted", "cloud")
+        runner_version: string(/[A-Za-z0-9][A-Za-z0-9._+-]{0,63}/)
+        operating_system: string(/[A-Za-z0-9][A-Za-z0-9._+-]{0,63}/)
+        region: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,63}/)
+        capability_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        capacity_units: integer(0, 1000000)
+        health: enum("healthy", "degraded", "unavailable")
+        auth_health: enum("healthy", "degraded", "expired", "unavailable")
+        isolation_class: enum("process", "workspace", "container", "vm", "tenant")
+        control_operation: enum("start", "pause", "resume", "cancel", "terminate")
+        connection_ref: string(/ref:[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        run_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        grant_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+    }
+
+    conditional { when: action values: [register_runner] required: [runner_id, runner_kind, runner_version, operating_system, region, isolation_class, connection_ref] }
+    conditional { when: action values: [advertise_capability] required: [runner_id, capability_id] }
+    conditional { when: action values: [report_capacity] required: [runner_id, capacity_units] }
+    conditional { when: action values: [report_health] required: [runner_id, health, auth_health] }
+    conditional { when: action values: [advertise_control] required: [runner_id, control_operation] }
+    conditional { when: action values: [grant_run] required: [runner_id, run_id, grant_id, capability_id] }
+
+    require { action: "register_runner" binding: "advertise_capability" outcome: "pass" match: runner_id }
+    require { action: "register_runner" binding: "report_capacity" outcome: "pass" match: runner_id }
+    require { action: "register_runner" binding: "report_health" outcome: "pass" match: runner_id }
+    require { action: "register_runner" binding: "advertise_control" outcome: "pass" match: runner_id }
+    require { action: "grant_run" binding: "register_runner" outcome: "pass" match: runner_id }
+    require { action: "grant_run" binding: "advertise_capability" outcome: "pass" match: capability_id }
+
+    prohibit { fields: [password, api_key, access_token, refresh_token, credential, secret] }
+}

@@ -1,0 +1,39 @@
+# Strict durable project-memory envelope. Admission policy may narrow this
+# further, but no curated record can pass the canonical profile without these
+# identity, scope, provenance, and review fields.
+schema STLKMemory v0.1 {
+    modifier {
+        optional: [workspace_id, project_id, memory_kind, source_event_id,
+                   source_provenance, acceptance_event_id, reviewer_id,
+                   content_class, supersedes_event_id, content_encoding,
+                   content_payload, content_digest, content_sequence, content_segments]
+        workspace_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        project_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        memory_kind: enum("fact", "decision", "lesson", "capability", "supersession",
+                          "constraint", "architecture", "requirement")
+        source_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        source_provenance: string
+        acceptance_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        reviewer_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        content_class: enum("durable")
+        supersedes_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        content_encoding: enum("base64url")
+        content_payload: string(/[A-Za-z0-9_-]+/)
+        content_digest: string(/sha256:[a-f0-9]{64}/)
+        content_sequence: integer(0, 1000000)
+        content_segments: integer(1, 1000000)
+    }
+    conditional {
+        when: action
+        values: [curate_memory]
+        required: [workspace_id, project_id, memory_kind, source_event_id,
+                   source_provenance, acceptance_event_id, reviewer_id,
+                   content_class, content_encoding, content_payload,
+                   content_digest, content_sequence, content_segments]
+    }
+    conditional {
+        when: memory_kind
+        values: [supersession]
+        required: [supersedes_event_id]
+    }
+}

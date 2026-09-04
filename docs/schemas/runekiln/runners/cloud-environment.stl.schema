@@ -1,0 +1,12 @@
+schema STLKCloudEnvironment v0.1 {
+    modifier {
+        optional: [runner_kind, environment_class, expires_at, cost_ceiling, network_policy, cleanup_owner]
+        runner_kind: enum("cloud")
+        environment_class: enum("sandbox", "development", "staging", "production")
+        expires_at: datetime
+        cost_ceiling: float(0.0, 1000000000.0)
+        network_policy: enum("isolated", "egress_restricted", "private", "public")
+        cleanup_owner: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+    }
+    conditional { when: action values: [register_runner] required: [environment_class, expires_at, cost_ceiling, network_policy, cleanup_owner] }
+}

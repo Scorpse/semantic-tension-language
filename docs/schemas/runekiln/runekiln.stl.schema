@@ -1,0 +1,111 @@
+# Runekiln application nodes. STL-K remains an STL profile, not a language fork.
+schema Runekiln v0.1 {
+    namespace "runekiln"
+
+    anchor source {
+        namespace: required("runekiln")
+        pattern: /(Event|Delivery|OriginalIntent|Requirement|Scope|Exclusion|Assumption|Constraint|Deliverable|AcceptanceCriterion|Risk|Capability|Budget|HumanGate|Question|Clarification|Grant|Authorization|History|Runner|RunnerPool|RunGrant|Capacity|Health|Control|CloudEnvironment|Memory|AssessmentRequest|AssessmentResult|Project)_[A-Za-z0-9_]+/
+    }
+    anchor target {
+        pattern: /(Event|Delivery|OriginalIntent|Requirement|Scope|Exclusion|Assumption|Constraint|Deliverable|AcceptanceCriterion|Risk|Capability|Budget|HumanGate|Question|Clarification|Grant|Authorization|History|Runner|RunnerPool|RunGrant|Capacity|Health|Control|CloudEnvironment|Memory|AssessmentRequest|AssessmentResult|Project)_[A-Za-z0-9_]+/
+    }
+
+    modifier {
+        required: [action]
+        optional: [outcome, priority, delivery_id, causation_id, transport, delivered_at,
+                   history, evidence_ref, deliverable_id, capability_id,
+                   capability_class, immutable, content_hash, grant_id, gate_id,
+                   question_id, immutability, source, note, detail, runner_id,
+                   runner_kind, runner_version, operating_system, region,
+                   capacity_units, health, auth_health, isolation_class,
+                   control_operation, connection_ref, run_id, executable,
+                   structured_output, resumable, signed_in_health, provider,
+                   model_family, tool_harness, budget_class, webhook_support,
+                   poll_support, follow_up_support, environment_class, expires_at,
+                   cost_ceiling, network_policy, cleanup_owner, workspace_id,
+                   project_id, assessment_type, input_hash, assessor_id,
+                   authorization, authorization_ref, assessment_evidence_ref,
+                   assessment_payload, memory_kind, source_event_id, source_provenance,
+                   acceptance_event_id, reviewer_id, content_class,
+                   supersedes_event_id]
+
+        action: enum("send", "acknowledge", "reject", "retry", "supersede", "retract",
+                     "capture", "scope", "exclude", "assume", "constrain", "deliver",
+                     "define_acceptance", "identify_risk", "require_capability",
+                     "authorize_budget", "require_gate", "question", "clarify", "derive",
+                     "grant", "authorize", "mutate", "register_runner",
+                     "advertise_capability", "report_capacity", "report_health",
+                     "advertise_control", "grant_run", "request_assessment",
+                     "report_assessment", "curate_memory")
+        outcome: enum("pass", "fail", "warn", "skip", "blocked", "pending", "no_change")
+        priority: integer
+        immutable: boolean
+        delivered_at: datetime
+        delivery_id: string
+        causation_id: string
+        transport: string
+        history: string
+        evidence_ref: string
+        deliverable_id: string
+        capability_id: string
+        capability_class: string
+        content_hash: string
+        grant_id: string
+        gate_id: string
+        question_id: string
+        immutability: string
+        source: string
+        note: string
+        detail: string
+        runner_id: string
+        runner_kind: string
+        runner_version: string
+        operating_system: string
+        region: string
+        capacity_units: integer
+        health: string
+        auth_health: string
+        isolation_class: string
+        control_operation: string
+        connection_ref: string
+        run_id: string
+        executable: string
+        structured_output: boolean
+        resumable: boolean
+        signed_in_health: string
+        provider: string
+        model_family: string
+        tool_harness: string
+        budget_class: string
+        webhook_support: boolean
+        poll_support: boolean
+        follow_up_support: boolean
+        environment_class: string
+        expires_at: datetime
+        cost_ceiling: float
+        network_policy: string
+        cleanup_owner: string
+        workspace_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        project_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        assessment_type: string
+        input_hash: string
+        assessor_id: string
+        authorization: string
+        authorization_ref: string
+        assessment_evidence_ref: string
+        assessment_payload: string
+        memory_kind: enum("fact", "decision", "lesson", "capability", "supersession",
+                          "constraint", "architecture", "requirement")
+        source_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        source_provenance: string
+        acceptance_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        reviewer_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        content_class: enum("durable")
+        supersedes_event_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+    }
+
+    constraints {
+        min_statements: 0
+        max_statements: 10000
+    }
+}

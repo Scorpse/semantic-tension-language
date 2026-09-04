@@ -1,0 +1,69 @@
+# Human-requirement compilation and authorization contract for STL-K.
+schema STLKRequirements v0.1 {
+    modifier {
+        optional: [evidence_ref, deliverable_id, capability_id, capability_class,
+                   immutability, content_hash, source]
+        evidence_ref: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        deliverable_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        capability_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        capability_class: enum("read_only", "reversible", "external", "financial",
+                               "destructive", "privileged")
+        immutability: enum("immutable")
+        content_hash: string(/sha256:[A-Fa-f0-9]{64}/)
+        source: string(/(kumidai|sha256|file|https|git):.+/)
+    }
+
+    conditional {
+        when: action
+        values: [capture]
+        required: [source, content_hash, immutability]
+    }
+    conditional {
+        when: action
+        values: [deliver, define_acceptance]
+        required: [deliverable_id]
+    }
+    conditional {
+        when: action
+        values: [require_capability]
+        required: [capability_id, capability_class]
+    }
+    conditional {
+        when: action
+        values: [grant, require_gate]
+        required: [capability_id]
+    }
+
+    reference {
+        field: evidence_ref
+        target: event_id
+        required_for: [derive]
+        target_actions: [capture, clarify]
+        prior: true
+    }
+
+    require {
+        action: "deliver"
+        bindings: [define_acceptance]
+        outcome: "pass"
+        match: deliverable_id
+    }
+    require {
+        action: "require_capability"
+        trigger_field: "capability_class"
+        trigger_values: [external, financial, destructive, privileged]
+        bindings: [grant, require_gate]
+        outcome: "pass"
+        match: capability_id
+    }
+
+    forbid {
+        action: authorize
+        outcome: pass
+        if_action: question
+        if_outcomes: [pending, blocked]
+        if_field: priority
+        if_values: [0]
+    }
+    forbid { action: mutate }
+}

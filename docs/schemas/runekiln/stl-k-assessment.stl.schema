@@ -1,0 +1,24 @@
+# Project assessment request and bound result contract.
+schema STLKAssessment v0.1 {
+    modifier {
+        optional: [workspace_id, project_id, assessment_type, input_hash,
+                   assessor_id, authorization, authorization_ref,
+                   assessment_payload, source, content_hash, immutability,
+                   assessment_evidence_ref]
+        workspace_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        project_id: string(/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/)
+        assessment_type: enum("project-baseline")
+        input_hash: string(/sha256:[a-f0-9]{64}/)
+        assessor_id: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        authorization: enum("authorized")
+        authorization_ref: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+        assessment_payload: string
+        source: string(/(kumidai|sha256|file|https|git):.+/)
+        content_hash: string(/sha256:[a-f0-9]{64}/)
+        immutability: enum("immutable")
+        assessment_evidence_ref: string(/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/)
+    }
+
+    conditional { when: action values: [request_assessment] required: [workspace_id, project_id, assessment_type, input_hash, assessor_id, authorization, source, content_hash, immutability] }
+    conditional { when: action values: [report_assessment] required: [workspace_id, project_id, assessment_type, input_hash, assessor_id, authorization, authorization_ref, assessment_evidence_ref, assessment_payload] }
+}
